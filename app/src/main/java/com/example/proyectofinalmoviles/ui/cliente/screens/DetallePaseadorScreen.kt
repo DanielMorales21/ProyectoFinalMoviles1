@@ -26,7 +26,7 @@ fun DetallePaseadorScreen(
             Text(paseador.email, style = MaterialTheme.typography.bodyMedium)
 
             Spacer(Modifier.height(16.dp))
-            Divider()
+            HorizontalDivider()
             Spacer(Modifier.height(16.dp))
 
             // Muestra Calificación

@@ -60,7 +60,7 @@ class MascotasViewModel(
         nombre: String,
         tipo: String,
         notas: String,
-        foto: MultipartBody.Part? = null // Debe venir de la UI
+        foto: MultipartBody.Part? = null
     ) {
         viewModelScope.launch {
             try {
@@ -78,7 +78,7 @@ class MascotasViewModel(
         nombre: String,
         tipo: String,
         notas: String,
-        foto: MultipartBody.Part? = null // Debe venir de la UI
+        foto: MultipartBody.Part? = null
     ) {
         viewModelScope.launch {
             try {

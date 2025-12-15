@@ -17,10 +17,9 @@ fun ListaPaseosScreen(
     onDetalle: (Int) -> Unit,
     onCrearPaseo: () -> Unit
 ) {
-    // Lectura de StateFlow (Incluye 'loading' que debe estar en PaseosClienteViewModel)
     val paseos by viewModel.paseos.collectAsState()
     val error by viewModel.error.collectAsState()
-    val loading by viewModel.loading.collectAsState() // <--- REFERENCIA CORREGIDA
+    val loading by viewModel.loading.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.cargarPaseos()
@@ -59,7 +58,7 @@ fun ListaPaseosScreen(
             }
 
             Spacer(Modifier.height(16.dp))
-            Divider()
+            HorizontalDivider()
 
             Text("Historial de Paseos", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(16.dp))
 

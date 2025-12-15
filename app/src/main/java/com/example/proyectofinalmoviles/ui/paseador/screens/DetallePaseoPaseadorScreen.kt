@@ -26,7 +26,7 @@ fun DetallePaseoPaseadorScreen(
             Text("Tipo: [Tipo Mascota]", style = MaterialTheme.typography.bodyMedium)
             Text("Notas: [Notas sobre la mascota]", style = MaterialTheme.typography.bodyMedium)
 
-            Divider()
+            HorizontalDivider()
 
             Text("Detalles del Paseo", style = MaterialTheme.typography.titleMedium)
             Text("Fecha: [Fecha] | Hora: [Hora]", style = MaterialTheme.typography.bodyMedium)

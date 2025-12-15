@@ -19,7 +19,6 @@ fun ReviewPaseoScreen(
     var rating by remember { mutableStateOf(5) }
     var comentario by remember { mutableStateOf("") }
 
-    // NOTA: Asumimos que PaseosClienteViewModel tiene la función para enviar el review
     val error by viewModel.error.collectAsState()
 
     Scaffold(topBar = { TopAppBar(title = { Text("Calificar Paseo #$paseoId") }) }) { padding ->
@@ -56,9 +55,7 @@ fun ReviewPaseoScreen(
             Spacer(Modifier.height(24.dp))
 
             Button(
-                // Llama al ViewModel para crear la review
                 onClick = {
-                    // El ViewModel ya tiene la función dejarReview(paseoId, rating, comment)
                     viewModel.dejarReview(paseoId, rating, comentario)
                     onEnviarSuccess()
                 },

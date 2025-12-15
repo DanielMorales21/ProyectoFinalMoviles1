@@ -6,8 +6,6 @@ import retrofit2.Response
 
 class AuthRepository(private val api: ApiService) {
 
-    // ---------- CLIENTE ----------
-
     suspend fun loginCliente(
         email: String,
         password: String
@@ -28,8 +26,6 @@ class AuthRepository(private val api: ApiService) {
     ): Response<Map<String, Any>> {
         return api.registrarCliente(email, fullname, password, foto)
     }
-
-    // ---------- PASEADOR ----------
 
     suspend fun loginPaseador(
         email: String,

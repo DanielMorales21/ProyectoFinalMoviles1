@@ -13,7 +13,6 @@ class ReviewsPaseadorViewModel(
     private val repository: ReviewsRepository
 ) : ViewModel() {
 
-    // Lista de reviews (Reactiva)
     private val _reviews = MutableStateFlow<List<Review>>(emptyList())
     val reviews: StateFlow<List<Review>> = _reviews.asStateFlow()
 

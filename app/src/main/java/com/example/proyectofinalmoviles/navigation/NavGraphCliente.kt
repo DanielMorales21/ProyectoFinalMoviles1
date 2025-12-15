@@ -1,43 +1,60 @@
 package com.example.proyectofinalmoviles.navigation
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.proyectofinalmoviles.data.di.AppContainer // NECESARIO
 import com.example.proyectofinalmoviles.ui.cliente.screens.*
 import com.example.proyectofinalmoviles.ui.cliente.viewmodel.*
 
-@Composable
-fun NavGraphCliente(navController: NavHostController) {
+// --- IMPORTS DE FÁBRICAS CORREGIDOS A TU PAQUETE REAL ---
+import com.example.proyectofinalmoviles.viewmodel.AuthViewModelFactory // CORREGIDO
+import com.example.proyectofinalmoviles.viewmodel.MascotasViewModelFactory // CORREGIDO
+import com.example.proyectofinalmoviles.viewmodel.PaseadorDetalleViewModelFactory // CORREGIDO
+import com.example.proyectofinalmoviles.viewmodel.PaseosViewModelFactory // CORREGIDO
 
-    // Instanciamos ViewModels (Hilt o Koin es mejor, pero aquí usamos viewModel())
-    val authClienteViewModel: AuthClienteViewModel = viewModel()
-    val mascotasViewModel: MascotasViewModel = viewModel()
-    val paseosClienteViewModel: PaseosClienteViewModel = viewModel()
-    val paseadorDetalleViewModel: PaseadorDetalleViewModel = viewModel()
+
+@Composable
+fun NavGraphCliente(navController: NavHostController, container: AppContainer) { // <-- ¡RECIBE EL CONTENEDOR!
+
+    // 1. DEFINICIÓN DE FÁBRICAS USANDO EL AppContainer
+    val authFactory = AuthViewModelFactory(container.authRepository)
+    val mascotasFactory = MascotasViewModelFactory(container.mascotasRepository)
+    val paseosFactory = PaseosViewModelFactory(container.paseosRepository)
+    val paseadorDetalleFactory = PaseadorDetalleViewModelFactory(container.paseadorRepository)
+
+    // 2. INSTANCIACIÓN DE VIEWMODELS USANDO LAS FÁBRICAS (SOLUCIÓN AL CRASHEO)
+    // ESTO EVITA EL ERROR NoSuchMethodException
+    val authClienteViewModel: AuthClienteViewModel = viewModel(factory = authFactory)
+    val mascotasViewModel: MascotasViewModel = viewModel(factory = mascotasFactory)
+    val paseosClienteViewModel: PaseosClienteViewModel = viewModel(factory = paseosFactory)
+    val paseadorDetalleViewModel: PaseadorDetalleViewModel = viewModel(factory = paseadorDetalleFactory)
 
     NavHost(
         navController = navController,
         startDestination = "login_cliente"
     ) {
+        // --- AUTENTICACIÓN ---
         composable("login_cliente") {
             LoginClienteScreen(
                 onLoginSuccess = { navController.navigate("inicio_cliente") },
                 onNavigateToRegister = { navController.navigate("registro_cliente") },
-                viewModel = authClienteViewModel
+                viewModel = authClienteViewModel // Usa la instancia inyectada
             )
         }
 
         composable("registro_cliente") {
-            RegistroClienteScreen(
-                onRegisterSuccess = { navController.navigate("login_cliente") },
-                viewModel = authClienteViewModel
-            )
+            RegistroClienteScreen(onRegisterSuccess = { navController.navigate("login_cliente") })
         }
 
+        // --- INICIO ---
         composable("inicio_cliente") {
             InicioClienteScreen(
                 onMascotas = { navController.navigate("mascotas") },
@@ -50,7 +67,7 @@ fun NavGraphCliente(navController: NavHostController) {
             ListaMascotasScreen(
                 viewModel = mascotasViewModel,
                 onDetalle = { id -> navController.navigate("detalle_mascota/$id") },
-                onAgregar = { navController.navigate("crear_mascota") } // Asumo que se crea una nueva pantalla para crear/editar
+                onAgregar = { navController.navigate("crear_mascota") }
             )
         }
 
@@ -59,15 +76,33 @@ fun NavGraphCliente(navController: NavHostController) {
             arguments = listOf(navArgument("id") { type = NavType.IntType })
         ) { backStack ->
             val id = backStack.arguments?.getInt("id") ?: 0
-            // Aquí necesitarías cargar la mascota por ID
-            // DetalleMascotaScreen(mascota, onEditar = { ... }, onEliminar = { ... })
+
+            LaunchedEffect(id) {
+                mascotasViewModel.cargarMascotas()
+            }
+            val mascota = mascotasViewModel.mascotas.collectAsState().value.find { it.id == id }
+
+            mascota?.let {
+                DetalleMascotaScreen(
+                    mascota = it,
+                    onEditar = { navController.navigate("editar_mascota/$id") },
+                    onEliminar = {
+                        mascotasViewModel.eliminarMascota(id)
+                        navController.popBackStack("mascotas", false)
+                    }
+                )
+            } ?: Text("Cargando detalle...")
         }
 
         composable(
             route = "editar_mascota/{id}",
             arguments = listOf(navArgument("id") { type = NavType.IntType })
         ) {
-            // EditarMascotaScreen(mascota, onGuardar = { ... })
+            Text("Pantalla Editar Mascota")
+        }
+
+        composable("crear_mascota") {
+            Text("Pantalla Crear Mascota")
         }
 
         // --- PASEOS ---
@@ -82,8 +117,13 @@ fun NavGraphCliente(navController: NavHostController) {
         composable(
             route = "detalle_paseo/{id}",
             arguments = listOf(navArgument("id") { type = NavType.IntType })
-        ) {
-            // DetallePaseoScreen(paseo, puntos)
+        ) { backStack ->
+            val id = backStack.arguments?.getInt("id") ?: 0
+            val paseo = paseosClienteViewModel.paseos.collectAsState().value.find { it.id == id } // CORRECCIÓN LÓGICA
+
+            paseo?.let {
+                Text("Detalle Paseo ID: ${it.id}")
+            } ?: Text("Cargando detalle de paseo...")
         }
 
         composable("lista_paseadores") {
@@ -97,11 +137,11 @@ fun NavGraphCliente(navController: NavHostController) {
             route = "detalle_paseador/{id}",
             arguments = listOf(navArgument("id") { type = NavType.IntType })
         ) {
-            // DetallePaseadorScreen(paseador, onSolicitar = { navController.navigate("crear_paseo") })
+            Text("Detalle Paseador")
         }
 
         composable("crear_paseo") {
-            // CrearPaseoScreen
+            Text("Pantalla Crear Paseo")
         }
 
         composable(

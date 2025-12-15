@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyectofinalmoviles.ui.paseador.viewmodel.PaseosPaseadorViewModel
 
-// Corrección: Añadir la anotación
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InicioPaseadorScreen(

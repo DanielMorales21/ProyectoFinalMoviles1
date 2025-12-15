@@ -7,8 +7,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-// Esta pantalla, según la consigna, necesita seleccionar paseador, mascota, fecha, hora, duración y nota.
-// Aquí solo manejaremos la navegación (onCrear) y la nota, simplificando la interfaz.
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

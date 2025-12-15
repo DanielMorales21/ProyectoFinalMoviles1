@@ -7,13 +7,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import okhttp3.MultipartBody // Necesario para el parámetro foto
+import okhttp3.MultipartBody
 
 class AuthClienteViewModel(
     private val repository: AuthRepository
 ) : ViewModel() {
 
-    // CORRECCIÓN: Usamos StateFlow para que la UI pueda observar
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
 
@@ -33,7 +32,6 @@ class AuthClienteViewModel(
                 val response = repository.loginCliente(email, password)
 
                 if (response.isSuccessful) {
-                    // Aquí DEBERÍAS guardar el token: response.body()?.get("access_token")
                     onSuccess()
                 } else {
                     _error.value = response.errorBody()?.string() ?: "Error al iniciar sesión"

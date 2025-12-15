@@ -73,14 +73,11 @@ class PaseosClienteViewModel(
         }
     }
 
-    // Función para que el cliente deje un review (según consigna)
     fun dejarReview(paseoId: Int, rating: Int, comment: String) {
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
             try {
-                // Asumiendo que esta lógica está en el ReviewRepository o se llama desde aquí
-                // repository.crearReview(paseoId, rating, comment)
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {

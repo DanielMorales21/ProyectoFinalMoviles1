@@ -18,10 +18,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-// Asegúrate de que este import exista y apunte a tu ubicación de StartViewModel
+import com.example.proyectofinalmoviles.data.di.AppContainer
 import com.example.proyectofinalmoviles.viewmodel.StartViewModel
 
-// --- PANTALLA DE DECISIÓN DE ROL (MOVIDA Y MANTENIDA AQUÍ POR SIMPLICIDAD) ---
 @Composable
 fun RoleSelectionScreen(
     onNavigateCliente: () -> Unit,
@@ -44,27 +43,26 @@ fun RoleSelectionScreen(
         }
     }
 }
-// -----------------------------------------------------------------------------
+
 
 @Composable
 fun NavGraphPrincipal(
     navController: NavHostController,
-    // CORRECCIÓN CLAVE: Inyectamos el ViewModel
-    viewModel: StartViewModel = viewModel()
+    appContainer: AppContainer,
+    viewModel: StartViewModel
 ) {
     // 1. Leo el estado de navegación de inicio desde el ViewModel
     val startDestinationState = viewModel.startRoute.collectAsState()
 
-    // El NavHost no puede inicializarse si la ruta de inicio aún es "Loading".
     val startRoute = when (val state = startDestinationState.value) {
-        is StartViewModel.StartDestination.Loading -> return // Si está cargando, no dibuja nada
-        is StartViewModel.StartDestination.NavigateTo -> state.route // Obtiene la ruta final
+        is StartViewModel.StartDestination.Loading -> return
+        is StartViewModel.StartDestination.NavigateTo -> state.route
     }
 
     // 2. NavHost principal usando la ruta determinada dinámicamente
     NavHost(
         navController = navController,
-        startDestination = startRoute // Ahora es una variable y no un parámetro estático
+        startDestination = startRoute
     ) {
         // Rutas que determinan el flujo completo
 
@@ -84,12 +82,11 @@ fun NavGraphPrincipal(
         }
 
         composable("cliente_flow") {
-            // Pasamos el navController para que el subgrafo pueda navegar internamente
-            NavGraphCliente(navController)
+            NavGraphCliente(navController, appContainer)
         }
 
         composable("paseador_flow") {
-            NavGraphPaseador(navController)
+            NavGraphPaseador(navController, appContainer)
         }
     }
 }

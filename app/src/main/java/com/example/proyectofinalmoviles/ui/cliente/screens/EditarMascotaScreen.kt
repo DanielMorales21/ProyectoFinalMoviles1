@@ -11,7 +11,7 @@ import com.example.proyectofinalmoviles.data.model.Mascota
 @Composable
 fun EditarMascotaScreen(
     mascota: Mascota,
-    onGuardar: (String, String, String) -> Unit // onGuardar aún no maneja la foto
+    onGuardar: (String, String, String) -> Unit
 ) {
     // Manejo de nulls para inicializar los TextField
     var nombre by remember { mutableStateOf(mascota.name) }

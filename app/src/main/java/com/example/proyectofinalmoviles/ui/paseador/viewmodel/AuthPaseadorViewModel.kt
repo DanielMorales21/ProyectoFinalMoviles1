@@ -13,7 +13,6 @@ class AuthPaseadorViewModel(
     private val repository: AuthRepository
 ) : ViewModel() {
 
-    // CORRECCIÓN: Usamos StateFlow para que la UI pueda observar
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
 

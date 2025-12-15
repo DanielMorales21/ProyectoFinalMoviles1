@@ -2,6 +2,7 @@ package com.example.proyectofinalmoviles.ui.cliente.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,7 +34,7 @@ fun DetalleMascotaScreen(
 
             // Placeholder de foto
             Spacer(Modifier.height(16.dp))
-            Divider()
+            HorizontalDivider()
             Text("Foto de perfil: ${mascota.photo_url}", style = MaterialTheme.typography.bodySmall)
 
             Spacer(Modifier.height(32.dp))

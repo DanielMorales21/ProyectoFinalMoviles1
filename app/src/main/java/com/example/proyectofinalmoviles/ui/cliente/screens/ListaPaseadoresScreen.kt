@@ -22,7 +22,6 @@ fun ListaPaseadoresScreen(
 
     // Cargar datos al entrar (usando coordenadas de ejemplo)
     LaunchedEffect(Unit) {
-        // NOTA: En producción, estas coordenadas deben obtenerse del servicio de ubicación del dispositivo
         viewModel.cargarPaseadoresCercanos(lat = 40.7128, lng = -74.0060)
     }
 

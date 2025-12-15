@@ -8,6 +8,17 @@ android {
     namespace = "com.example.proyectofinalmoviles"
     compileSdk = 36
 
+    packaging {
+        resources {
+            excludes += "META-INF/io.netty.versions.properties"
+            excludes += "META-INF/DEPENDENCIES"
+            excludes += "META-INF/INDEX.LIST"
+            excludes += "META-INF/*.kotlin_module"
+            excludes += "META-INF/LICENSE.md"
+            excludes += "META-INF/LICENSE-notice.md"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.example.proyectofinalmoviles"
         minSdk = 30
@@ -52,6 +63,7 @@ dependencies {
     implementation(libs.androidx.runtime)
     implementation(libs.firebase.appdistribution.gradle)
     implementation(libs.ui)
+    implementation(libs.material3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

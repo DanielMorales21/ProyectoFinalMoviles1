@@ -15,13 +15,12 @@ import com.google.android.gms.maps.model.CameraPosition
 @Composable
 fun DetallePaseoScreen(
     paseo: Paseo,
-    puntos: List<LatLng>, // Puntos del recorrido (solo si el paseo está "En curso" o "Finalizado")
-    onReview: () -> Unit // Añadido para la consigna: calificar paseo finalizado
+    puntos: List<LatLng>,
+    onReview: () -> Unit
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text("Detalle de Paseo #${paseo.id}") }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
 
-            // Mapa visible solo si hay puntos o si el estado es relevante para el monitoreo
             if (paseo.status == "En curso" || paseo.status == "Finalizado") {
                 GoogleMap(
                     modifier = Modifier.weight(1f),

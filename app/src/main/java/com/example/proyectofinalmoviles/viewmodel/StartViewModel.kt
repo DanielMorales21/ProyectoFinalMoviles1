@@ -12,7 +12,6 @@ import kotlinx.coroutines.launch
 
 class StartViewModel(private val tokenManager: TokenManager) : ViewModel() {
 
-    // Define un estado para la navegación inicial
     sealed class StartDestination {
         object Loading : StartDestination()
         data class NavigateTo(val route: String) : StartDestination()

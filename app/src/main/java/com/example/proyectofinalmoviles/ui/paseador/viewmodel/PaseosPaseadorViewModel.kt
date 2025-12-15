@@ -13,7 +13,6 @@ class PaseosPaseadorViewModel(
     private val repository: PaseosRepository
 ) : ViewModel() {
 
-    // Listas Reactivas
     private val _pendientes = MutableStateFlow<List<Paseo>>(emptyList())
     val pendientes: StateFlow<List<Paseo>> = _pendientes.asStateFlow()
 
@@ -27,7 +26,6 @@ class PaseosPaseadorViewModel(
     val error: StateFlow<String?> = _error.asStateFlow()
 
     init {
-        // Carga inicial al crear el ViewModel
         cargarPendientes()
         cargarAceptados()
         cargarHistorial()
@@ -56,7 +54,6 @@ class PaseosPaseadorViewModel(
     fun cargarHistorial() {
         viewModelScope.launch {
             try {
-                // Se asume que getPaseos() en el Repository devuelve el historial para el paseador
                 _historial.value = repository.getPaseos()
             } catch (e: Exception) {
                 _error.value = e.message
@@ -69,7 +66,7 @@ class PaseosPaseadorViewModel(
         viewModelScope.launch {
             try {
                 repository.aceptarPaseo(id)
-                cargarPendientes() // Recarga para actualizar las listas
+                cargarPendientes()
                 cargarAceptados()
             } catch (e: Exception) {
                 _error.value = e.message
@@ -81,7 +78,7 @@ class PaseosPaseadorViewModel(
         viewModelScope.launch {
             try {
                 repository.rechazarPaseo(id)
-                cargarPendientes() // Recarga para actualizar las listas
+                cargarPendientes()
             } catch (e: Exception) {
                 _error.value = e.message
             }
@@ -92,7 +89,7 @@ class PaseosPaseadorViewModel(
         viewModelScope.launch {
             try {
                 repository.iniciarPaseo(id)
-                cargarAceptados() // Se podría recargar para reflejar el estado "En Curso"
+                cargarAceptados()
             } catch (e: Exception) {
                 _error.value = e.message
             }
@@ -103,8 +100,8 @@ class PaseosPaseadorViewModel(
         viewModelScope.launch {
             try {
                 repository.finalizarPaseo(id)
-                cargarAceptados() // Actualiza los aceptados
-                cargarHistorial() // Actualiza el historial
+                cargarAceptados()
+                cargarHistorial()
             } catch (e: Exception) {
                 _error.value = e.message
             }
